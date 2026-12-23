@@ -1,0 +1,16 @@
+from may import *
+print(sh('getprop ro.build.version.release; getprop persist.sys.locale; dumpsys package com.android.chrome | grep versionName'))
+print(sh('pm list packages | grep -E "chrome|vending|youtube|maps|sbrowser"'))
+chrome_san_sang()
+sh('am start -a android.intent.action.VIEW -d "https://example.com" com.android.chrome'); time.sleep(8); ghi('chrome-mo')
+bam(r'^(khong, cam on|no thanks|de sau|bo qua)$', 2)
+bam('menu_button'); ghi('chrome-menu')
+if not bam(r'^(xoa du lieu duyet web|delete browsing data)'):
+    sh('input swipe 700 1500 700 700 300'); bam(r'^(xoa du lieu duyet web|delete browsing data)')
+time.sleep(1.5); ghi('chrome-xoa-nhanh')
+bam(r'^(tuy chon khac|more options)$'); time.sleep(1.5); ghi('chrome-tuy-chon')
+bam(r'^(khoang thoi gian|time range)|15 phut|15 min'); ghi('chrome-khoang')
+bam(r'^(tu truoc den nay|moi luc|all time|toan bo thoi gian)'); ghi('chrome-khoang-xong')
+bam(r'cookie'); ghi('chrome-bo-cookie')
+bam(r'^(xoa du lieu|delete data)$'); ghi('chrome-bam-xoa'); time.sleep(4); ghi('chrome-xong')
+sh('am start -n com.android.vending/.AssetBrowserActivity'); time.sleep(6); ghi('play')
