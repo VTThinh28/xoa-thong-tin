@@ -1,0 +1,14 @@
+name: thu-apk
+on:
+  push:
+    branches: [thu-apk]
+permissions:
+  contents: read
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          ls -la /dev/kvm; nproc; free -g | head -2
+          ls $ANDROID_HOME; ls $ANDROID_HOME/build-tools $ANDROID_HOME/platforms
