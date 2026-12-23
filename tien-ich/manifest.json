@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Xóa thông tin tìm kiếm (All in One)",
+  "version": "1.0",
+  "description": "Đi kèm app All in One: xóa hết thứ đã tìm trên Google, Maps, YouTube và lịch sử Chrome, giữ nguyên đăng nhập.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2Jw5DZRXEyth+MBW+i/pNq62BUQlUhfE5IcVQMdNFslQfaGUooDvRurXbMPlsgB/0FYmBrbqvAIQjHmSagUx7rgk0MtwT9Crhn0BzK4CmVT2LjaA3pZkB+UoBh+hkX0AQez+tw4UcOjQ28BHHPB2fusOnvhryTOwrJcNj36BIYeRd74aBxzQuYyHPSiMxa8hyvc2wdoPmppZqV1/kqaWfQdczOOSX9zylinrSpIBFKWlMbJqa2QVqQKmvnCwrl9oRy6CtQRdE5SYXyLb0HRbanq2Yn+PLQMlVNMjQdJzHksn+WvEddF0yWEebSqOjaFypDtvRbvQt2yVKYkJKHkzSwIDAQAB",
+  "permissions": ["browsingData", "storage", "alarms"],
+  "host_permissions": ["https://myactivity.google.com/*", "https://ntfy.sh/*"],
+  "background": { "service_worker": "nen.js" },
+  "content_scripts": [
+    { "matches": ["https://myactivity.google.com/*"], "js": ["xoa.js"], "run_at": "document_idle" },
+    { "matches": ["https://vtthinh28.github.io/xoa-thong-tin/*"], "js": ["noi.js"], "run_at": "document_start" }
+  ],
+  "icons": { "48": "icon48.png", "128": "icon128.png" }
+}
