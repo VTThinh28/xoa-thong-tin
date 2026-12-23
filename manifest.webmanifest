@@ -1,0 +1,18 @@
+{
+  "name": "Xóa thông tin",
+  "short_name": "Xóa thông tin",
+  "description": "Dọn những gì đã tìm trên điện thoại: Google, YouTube, Maps, Chrome, Samsung Internet.",
+  "lang": "vi",
+  "id": "/xoa-thong-tin/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1D4A3A",
+  "theme_color": "#1D4A3A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512-day.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

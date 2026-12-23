@@ -1,1 +1,114 @@
-<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Đã gỡ</title><p>App này đã gỡ.</p>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D4A3A">
+<meta name="color-scheme" content="only light">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Xóa thông tin</title>
+<meta name="description" content="Dọn những gì đã tìm trên điện thoại: Google, YouTube, Maps, Chrome, Samsung Internet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="trangDau">
+  <header class="bang">
+    <div class="khung">
+      <h1>Xóa thông tin</h1>
+      <p id="lanCuoi" class="phan"></p>
+      <button id="batDau" class="nutChinh"></button>
+      <p class="nho">App mở đúng chỗ và ghi sẵn nút cần bấm, thầy bấm xóa. Điện thoại không cho app này bấm thay trong app khác.</p>
+    </div>
+  </header>
+
+  <main class="khung">
+    <div id="khungCai" class="cai" hidden>
+      <p id="caiChu"></p>
+      <button id="cai" class="nutPhu">Cài app</button>
+    </div>
+
+    <h2>Những chỗ sẽ xóa</h2>
+    <p class="phu">Ô có dấu là nằm trong lượt xóa. Bấm vào tên để xóa riêng chỗ đó.</p>
+    <ul id="dsChinh" class="ds"></ul>
+
+    <h2>App khác</h2>
+    <ul id="dsKhac" class="ds"></ul>
+    <form id="themApp" class="them" autocomplete="off">
+      <label for="tenApp">Thêm app khác</label>
+      <div><input id="tenApp" maxlength="30" placeholder="Ví dụ: Shopee" enterkeyhint="done"><button class="nutPhu">Thêm</button></div>
+    </form>
+
+    <h2>Để khỏi phải xóa hoài</h2>
+    <details>
+      <summary>Cho Google tự xóa theo hạn</summary>
+      <div>
+        <ol>
+          <li>Mở trang cài đặt nhật ký bằng nút bên dưới.</li>
+          <li>Bấm vào mục muốn đặt, ví dụ nhật ký YouTube.</li>
+          <li>Bấm <b class="phim">Tự động xoá</b>, chọn khoảng thời gian, rồi <b class="phim">Tiếp theo</b> và <b class="phim">Xác nhận</b>.</li>
+        </ol>
+        <a class="nutPhu" href="https://myactivity.google.com/personalization/settings" target="_blank" rel="noopener noreferrer">Mở cài đặt nhật ký của Google</a>
+      </div>
+    </details>
+    <details>
+      <summary>Tắt hẳn, Google không lưu nữa</summary>
+      <div>
+        <ol>
+          <li>Mở trang cài đặt nhật ký bằng nút bên dưới.</li>
+          <li>Bấm vào từng mục, chọn <b class="phim">Tắt</b>. Muốn xóa luôn chuyện cũ thì chọn <b class="phim">Tắt và xoá hoạt động</b>.</li>
+        </ol>
+        <p>Tắt rồi thì Google, YouTube, Maps không còn gợi ý theo những gì thầy đã tìm.</p>
+        <a class="nutPhu" href="https://myactivity.google.com/personalization/settings" target="_blank" rel="noopener noreferrer">Mở cài đặt nhật ký của Google</a>
+      </div>
+    </details>
+    <details>
+      <summary>Tìm mà không để lại dấu</summary>
+      <div>
+        <p>Chrome: bấm <b class="phim">⋮</b>, chọn thẻ Ẩn danh mới.</p>
+        <p>YouTube: bấm ảnh đại diện, bật chế độ ẩn danh.</p>
+        <p>Samsung Internet: bấm nút các thẻ đang mở, bật chế độ Bí mật.</p>
+      </div>
+    </details>
+
+    <footer>App không gửi gì đi đâu. Ngày giờ xóa chỉ lưu trên máy này.<br>Bản <span id="ban"></span></footer>
+  </main>
+</div>
+
+<div id="trangBuoc" class="buoc" hidden>
+  <header class="bang thap">
+    <div class="khung hangDau">
+      <div><p id="viTri" class="phan"></p><h1 id="tenBuoc" tabindex="-1"></h1></div>
+      <button id="dong" class="nutDong" aria-label="Đóng, về trang đầu">✕</button>
+    </div>
+  </header>
+  <main class="khung">
+    <dl id="matCon"></dl>
+    <h2 id="tieuDeBuoc">Bấm lần lượt</h2>
+    <ol id="cacBuoc" class="cacBuoc"></ol>
+    <p id="nhac" class="nhac" hidden></p>
+    <div id="chonRieng" hidden></div>
+    <button id="boApp" class="nutChu" type="button" hidden>Bỏ app này khỏi danh sách</button>
+  </main>
+  <div class="chan"><div class="khung" id="cacNut"></div></div>
+</div>
+
+<div id="trangXong" class="xong bang" hidden>
+  <div class="khung">
+    <div class="lau" aria-hidden="true"><span id="chuLau"></span><i></i></div>
+    <h1 id="tieuDeXong" tabindex="-1"></h1>
+    <ul id="dsXong"></ul>
+    <button id="veDau" class="nutChinh">Về trang đầu</button>
+  </div>
+</div>
+
+<noscript><p class="khung">App cần bật JavaScript để chạy.</p></noscript>
+<script src="muc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
